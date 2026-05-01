@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>WordSpring Debug</title>
+  </head>
+  <body>
+    <h1>Debug</h1>
+    <pre id="log"></pre>
+
+    <div id="todayDate"></div>
+    <div id="todaySummary"></div>
+    <div id="statsGrid"></div>
+    <div id="lessonStatus"></div>
+    <div id="lessonCards"></div>
+    <button id="completeLessonBtn" type="button">study</button>
+    <div id="quizStatus"></div>
+    <form id="quizForm"></form>
+    <div id="quizFeedback"></div>
+    <div id="trackerSummary"></div>
+    <div id="trackedWords"></div>
+    <div id="historyList"></div>
+    <button id="resetProgressBtn" type="button">reset</button>
+
+    <script>
+      const log = document.querySelector("#log");
+      const write = (message) => {
+        log.textContent += `${message}\n`;
+      };
+
+      window.addEventListener("error", (event) => {
+        write(
+          `ERROR: ${event.message} @ ${event.filename}:${event.lineno}:${event.colno}`
+        );
+      });
+
+      write("Debug page loaded");
+    </script>
+    <script src="./words.js"></script>
+    <script>
+      write(`WORDSPRING_DATA loaded: ${Boolean(window.WORDSPRING_DATA)}`);
+    </script>
+    <script src="./app.js"></script>
+    <script>
+      write(`todayDate content: ${document.querySelector("#todayDate").textContent}`);
+      write(`stats length: ${document.querySelector("#statsGrid").children.length}`);
+    </script>
+  </body>
+</html>

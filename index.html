@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A daily vocabulary trainer that teaches five words, then gives a quiz and tracks progress."
+    />
+    <meta name="theme-color" content="#07111c" />
+    <title>WordSpring Daily</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="shortcut icon" href="./favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero panel">
+        <div class="hero-copy">
+          <div class="brand-lockup">
+            <img src="./favicon.svg" alt="" class="brand-icon" />
+            <div class="brand-copy">
+              <p class="eyebrow">Daily Vocabulary Trainer</p>
+              <p class="brand-name">WordSpring Daily</p>
+            </div>
+          </div>
+          <h1>Learn 5 English words every day, then take a quick test.</h1>
+          <p class="hero-text">
+            Each lesson gives you one word from each level: A1, A2, B1, B2,
+            and C1. Study the meanings, hear the pronunciation, read the
+            example sentences, and then test yourself.
+          </p>
+          <div class="hero-tags">
+            <span class="hero-tag">5 words a day</span>
+            <span class="hero-tag">Pronunciation included</span>
+            <span class="hero-tag">Quiz + tracker</span>
+          </div>
+        </div>
+        <div class="hero-card">
+          <p class="card-label">Today's lesson</p>
+          <h2 id="todayDate">Loading...</h2>
+          <p id="todaySummary" class="hero-summary"></p>
+          <button id="resetProgressBtn" class="ghost-button" type="button">
+            Reset saved progress
+          </button>
+        </div>
+      </header>
+
+      <main class="app-grid">
+        <section class="panel">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Progress Snapshot</p>
+              <h3>Your learning stats</h3>
+            </div>
+            <p class="section-copy">
+              Progress is stored in this browser, so the app works perfectly on
+              GitHub Pages without a server.
+            </p>
+          </div>
+          <div id="statsGrid" class="stats-grid"></div>
+        </section>
+
+        <section class="panel">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Step 1</p>
+              <h3>Study today's words</h3>
+            </div>
+            <p id="lessonStatus" class="section-copy"></p>
+          </div>
+          <div id="lessonCards" class="lesson-grid"></div>
+          <div class="panel-actions">
+            <button id="completeLessonBtn" class="primary-button" type="button">
+              I've studied today's words
+            </button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Step 2</p>
+              <h3>Take the quiz</h3>
+            </div>
+            <p id="quizStatus" class="section-copy"></p>
+          </div>
+          <form id="quizForm" class="quiz-form"></form>
+          <div id="quizFeedback" class="quiz-feedback" aria-live="polite"></div>
+        </section>
+
+        <section class="panel">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">Tracker</p>
+              <h3>Words you've met</h3>
+            </div>
+            <p id="trackerSummary" class="section-copy"></p>
+          </div>
+          <div id="trackedWords" class="tracked-words"></div>
+        </section>
+
+        <section class="panel">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">History</p>
+              <h3>Recent daily sessions</h3>
+            </div>
+            <p class="section-copy">
+              Come back each day to unlock a new set or a smart review session.
+            </p>
+          </div>
+          <div id="historyList" class="history-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./words.js" defer></script>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
